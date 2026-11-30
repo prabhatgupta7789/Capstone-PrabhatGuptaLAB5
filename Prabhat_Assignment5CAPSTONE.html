@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApnaGhar.in | India's No-Brokerage Property Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-main: #d8232a;
+      --red-dark: #b0181e;
+      --navy: #14213d;
+      --green-ok: #15803d;
+      --green-bg: #dcfce7;
+      --gold-bg: #fef3c7;
+      --gold-ink: #92400e;
+      --page-bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --ink: #111827;
+      --gray: #4b5563;
+      --border: #e5e7eb;
+      --rad: 10px;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --ease: 0.2s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--page-bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .wrap {
+      width: min(1260px, 94%);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .header-bar {
+      background: var(--red-main);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand-name span {
+      background: #fff;
+      color: var(--red-main);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-list a:hover {
+      opacity: 0.85;
+    }
+
+    .post-btn {
+      background: #ffffff;
+      color: var(--ink);
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--ease);
+    }
+
+    .post-btn em {
+      font-style: normal;
+      background: #facc15;
+      color: #000;
+      font-size: 0.68rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .post-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Hero Search Portal Style */
+    .hero-portal {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .hero-portal h1 {
+      text-align: center;
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-portal p {
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 14px;
+      max-width: 960px;
+      margin: 0 auto;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .search-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    .search-tabs span {
+      padding: 0.85rem 1.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gray);
+      cursor: pointer;
+    }
+
+    .search-tabs span.active-tab {
+      color: var(--red-main);
+      border-bottom: 3px solid var(--red-main);
+      background: #fff;
+    }
+
+    .search-fields {
+      display: grid;
+      grid-template-columns: 1.1fr 2fr 1.2fr auto;
+      gap: 0.75rem;
+      padding: 1rem;
+      align-items: center;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .ctrl:focus {
+      outline: 2px solid var(--red-main);
+    }
+
+    .btn-red {
+      background: var(--red-main);
+      color: #fff;
+      border: none;
+      padding: 0.78rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    /* Main Split Layout */
+    .main-area {
+      padding: 2.5rem 0 4rem;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Indian Portal Filter Sidebar */
+    .filter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-card h2 {
+      font-size: 1.05rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .f-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .f-group h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.03em;
+    }
+
+    .f-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+    }
+
+    .f-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+    }
+
+    .f-list input {
+      accent-color: var(--red-main);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Horizontal Property Cards (99acres / NoBroker style) */
+    .results-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .results-top h2 {
+      font-size: 1.35rem;
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .prop-row {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      overflow: hidden;
+      transition: var(--ease);
+    }
+
+    .prop-row:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-3px);
+    }
+
+    .prop-img {
+      position: relative;
+      min-height: 230px;
+      overflow: hidden;
+    }
+
+    .prop-img img {
+      height: 100%;
+      transition: transform 0.35s ease;
+    }
+
+    .prop-row:hover .prop-img img {
+      transform: scale(1.05);
+    }
+
+    .rera-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--green-bg);
+      color: var(--green-ok);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .zero-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.85);
+      color: #facc15;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .prop-details {
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .prop-head h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .loc-sub {
+      font-size: 0.84rem;
+      color: var(--gray);
+    }
+
+    .price-block {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-block strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+
+    .price-block span {
+      font-size: 0.76rem;
+      color: var(--gray);
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      margin: 0.75rem 0;
+      font-size: 0.82rem;
+    }
+
+    .spec-strip div span {
+      display: block;
+      color: var(--gray);
+      font-size: 0.72rem;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .highlights li {
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      gap: 0.75rem;
+    }
+
+    .owner-note {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .owner-note strong {
+      color: var(--ink);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--red-main);
+      color: var(--red-main);
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Society Photo Gallery + Advisor Section */
+    .society-sec {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 0;
+    }
+
+    .society-sec h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 195px 195px;
+      gap: 0.85rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .g-box {
+      border-radius: var(--rad);
+      overflow: hidden;
+    }
+
+    .g-box.big {
+      grid-row: span 2;
+    }
+
+    .g-box img {
+      height: 100%;
+    }
+
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .dealer-card {
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .dealer-card img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      margin: 0 auto 0.75rem;
+      border: 3px solid var(--red-main);
+    }
+
+    .badge-rera {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-ok);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .callback-form {
+      background: var(--page-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 1.5rem;
+    }
+
+    .callback-form h3 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .callback-form textarea.ctrl {
+      min-height: 85px;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Footer */
+    .footer-bar {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 2.75rem 0 1.5rem;
+      font-size: 0.86rem;
+    }
+
+    .foot-cols {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-bar h4 {
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-bar li {
+      margin-bottom: 0.4rem;
+    }
+
+    .bottom-line {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.2rem;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 960px) {
+      .portal-grid,
+      .contact-split {
+        grid-template-columns: 1fr;
+      }
+
+      .prop-row {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 160px 160px;
+      }
+
+      .g-box.big {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+
+      .foot-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-list {
+        display: none;
+      }
+
+      .search-fields,
+      .form-2col,
+      .foot-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .prop-head,
+      .card-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .price-block {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-bar">
+    <div class="wrap nav-flex">
+      <a href="#" class="brand-name">ApnaGhar<span>.in</span></a>
+      <nav aria-label="Main Menu">
+        <ul class="nav-list">
+          <li><a href="#listings">Buy</a></li>
+          <li><a href="#listings">Rent / PG</a></li>
+          <li><a href="#society">New Projects</a></li>
+          <li><a href="#advisor">Home Loans</a></li>
+        </ul>
+      </nav>
+      <a href="#callback" class="post-btn">Post Property <em>FREE</em></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-portal">
+      <div class="wrap">
+        <h1>Ghar Dhoondhna Hua Aasaan — Zero Spam, Verified Owners</h1>
+        <p>Search 100% RERA-approved flats, builder floors, and plots across Delhi NCR, Bengaluru, Mumbai &amp; Pune.</p>
+
+        <div class="search-box">
+          <div class="search-tabs">
+            <span class="active-tab">Buy</span>
+            <span>Rent</span>
+            <span>PG / Co-living</span>
+            <span>Plots / Land</span>
+            <span>Commercial</span>
+          </div>
+          <form class="search-fields" action="#listings" method="get">
+            <select aria-label="Select City" class="ctrl">
+              <option>Gurugram / Sohna Rd</option>
+              <option>Noida / Greater Noida</option>
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Pune</option>
+            </select>
+            <input type="text" class="ctrl" placeholder="Search Sector, Society, or Metro Station..." />
+            <select aria-label="Select Budget" class="ctrl">
+              <option>Budget (Any)</option>
+              <option>₹60 Lac – ₹1.2 Cr</option>
+              <option>₹1.2 Cr – ₹2.5 Cr</option>
+              <option>₹2.5 Cr+</option>
+            </select>
+            <button type="submit" class="btn-red">Search</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="listings" class="main-area">
+      <div class="wrap portal-grid">
+        <aside class="filter-card" aria-label="Search Filters">
+          <h2>Filters</h2>
+          <form>
+            <div class="f-group">
+              <h3>Posted By</h3>
+              <ul class="f-list">
+                <li><label><input type="checkbox" checked /> Owner (Zero Brokerage)</label></li>
+                <li><label><input type="checkbox" checked /> RERA Builder</label></li>
+                <li><label><input type="checkbox" /> Verified Dealer</label></li>
+              </ul>
+            </div>
+
+            <div class="f-group">
+              <h3>BHK Type</h3>
+              <ul class="f-list">
+                <li><label><input type="checkbox" /> 2 BHK</label></li>
+                <li><label><input type="checkbox" checked /> 3 BHK + Servant Room</label></li>
+                <li><label><input type="checkbox" checked /> 4 BHK Independent Floor</label></li>
+              </ul>
+            </div>
+
+            <div class="f-group">
+              <h3>Must-Have Features</h3>
+              <ul class="f-list">
+                <li><label><input type="checkbox" checked /> 100% DG Power Backup</label></li>
+                <li><label><input type="checkbox" checked /> Near Rapid / Delhi Metro</label></li>
+                <li><label><input type="checkbox" /> North-East Vastu Facing</label></li>
+                <li><label><input type="checkbox" /> Covered Basement Parking</label></li>
+              </ul>
+            </div>
+
+            <button type="reset" class="btn-red" style="width: 100%;">Clear All</button>
+          </form>
+        </aside>
+
+        <div>
+          <div class="results-top">
+            <h2>142 Verified Properties in Gurugram &amp; NCR</h2>
+            <span style="font-size: 0.85rem; color: var(--gray);">Sorted by: <strong>Relevance</strong></span>
+          </div>
+
+          <div class="cards-stack">
+            <!-- Card 1 -->
+            <article class="prop-row">
+              <div class="prop-img">
+                <span class="rera-tag">✓ RERA: GGM/684/2025</span>
+                <span class="zero-tag">★ ZERO BROKERAGE</span>
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Signature Global Park Sohna Road" />
+              </div>
+              <div class="prop-details">
+                <div class="prop-head">
+                  <div>
+                    <h3>3 BHK Independent Builder Floor in Central Park Flower Valley</h3>
+                    <p class="loc-sub">Sector 33, Sohna Road, Gurugram &bull; 15 mins from Rajiv Chowk</p>
+                  </div>
+                  <div class="price-block">
+                    <strong>₹1.85 Cr</strong>
+                    <span>₹9,480 / sq.ft</span>
+                  </div>
+                </div>
+
+                <div class="spec-strip">
+                  <div><span>CARPET AREA</span><strong>1,520 sq.ft</strong></div>
+                  <div><span>STATUS</span><strong>Ready to Move</strong></div>
+                  <div><span>FURNISHING</span><strong>Semi-Furnished</strong></div>
+                </div>
+
+                <ul class="highlights">
+                  <li>East Facing</li>
+                  <li>2 Covered Parkings</li>
+                  <li>Clubhouse &amp; Pool</li>
+                  <li>Registry Open</li>
+                </ul>
+
+                <div class="card-actions">
+                  <p class="owner-note">Posted by <strong>Rajeshwar Singh (Owner)</strong> &bull; 2d ago</p>
+                  <div class="btn-group">
+                    <a href="#callback" class="btn-wa">WhatsApp</a>
+                    <a href="#callback" class="btn-outline">View Phone</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="prop-row">
+              <div class="prop-img">
+                <span class="rera-tag">✓ RERA: UPRERA19402</span>
+                <span class="zero-tag">★ OWNER DIRECT</span>
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="ATS Knightsbridge Noida Sector 124" />
+              </div>
+              <div class="prop-details">
+                <div class="prop-head">
+                  <div>
+                    <h3>4 BHK High-Rise Apartment in ATS Knightsbridge</h3>
+                    <p class="loc-sub">Sector 124, Noida Expressway &bull; 800m from Okhla Bird Sanctuary Metro</p>
+                  </div>
+                  <div class="price-block">
+                    <strong>₹4.60 Cr</strong>
+                    <span>₹14,200 / sq.ft</span>
+                  </div>
+                </div>
+
+                <div class="spec-strip">
+                  <div><span>SUPER AREA</span><strong>3,240 sq.ft</strong></div>
+                  <div><span>FLOOR</span><strong>18th of 32 Floors</strong></div>
+                  <div><span>POSSESSION</span><strong>Immediate</strong></div>
+                </div>
+
+                <ul class="highlights">
+                  <li>Yamuna View Balcony</li>
+                  <li>Private Lift Lobby</li>
+                  <li>Servant Room</li>
+                </ul>
+
+                <div class="card-actions">
+                  <p class="owner-note">Posted by <strong>Meenakshi Nair (Owner)</strong> &bull; Yesterday</p>
+                  <div class="btn-group">
+                    <a href="#callback" class="btn-wa">WhatsApp</a>
+                    <a href="#callback" class="btn-outline">View Phone</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="prop-row">
+              <div class="prop-img">
+                <span class="rera-tag">✓ RERA: PRM/KA/1251</span>
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="Prestige Lakeside Habitat Bengaluru" />
+              </div>
+              <div class="prop-details">
+                <div class="prop-head">
+                  <div>
+                    <h3>3 BHK Corner Flat in Prestige Lakeside Habitat</h3>
+                    <p class="loc-sub">Varthur - Whitefield Road, Bengaluru &bull; Near ITPL Tech Park</p>
+                  </div>
+                  <div class="price-block">
+                    <strong>₹2.15 Cr</strong>
+                    <span>₹11,100 / sq.ft</span>
+                  </div>
+                </div>
+
+                <div class="spec-strip">
+                  <div><span>SUPER AREA</span><strong>1,935 sq.ft</strong></div>
+                  <div><span>STATUS</span><strong>Resale &bull; 3 Yrs Old</strong></div>
+                  <div><span>BALCONIES</span><strong>3 Wide Balconies</strong></div>
+                </div>
+
+                <ul class="highlights">
+                  <li>Cauvery Water</li>
+                  <li>100% DG Backup</li>
+                  <li>No Brokerage</li>
+                </ul>
+
+                <div class="card-actions">
+                  <p class="owner-note">Posted by <strong>Karthik Subramanian (Owner)</strong> &bull; Today</p>
+                  <div class="btn-group">
+                    <a href="#callback" class="btn-wa">WhatsApp</a>
+                    <a href="#callback" class="btn-outline">View Phone</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="society" class="society-sec">
+      <div class="wrap">
+        <h2>Project Spotlight: Central Park Flower Valley, Sohna Road</h2>
+        <p style="color: var(--gray); font-size: 0.92rem;">Sector 33, Gurugram &bull; 250-Acre Integrated Township with Clubhouse, Cricket Ground &amp; 24x7 Security</p>
+
+        <div class="gallery-grid" role="region" aria-label="Township Photo Gallery">
+          <figure class="g-box big">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80" alt="Township entrance and greenery" />
+          </figure>
+          <figure class="g-box">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Sample flat living hall" />
+          </figure>
+          <figure class="g-box">
+            <img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=600&q=80" alt="Modular kitchen with chimney" />
+          </figure>
+          <figure class="g-box">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80" alt="Master bedroom with wooden flooring" />
+          </figure>
+          <figure class="g-box">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Attached bathroom fittings" />
+          </figure>
+        </div>
+
+        <div id="advisor" class="contact-split">
+          <aside class="dealer-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Portrait of Sandeep Yadav" />
+            <h3>Sandeep Yadav</h3>
+            <span class="badge-rera">HRERA Certified Advisor</span>
+            <p style="font-size: 0.86rem; color: var(--gray); margin-bottom: 1rem;">Sohna Road &amp; Golf Course Ext Specialist &bull; Free Cab Pickup for Family Site Visits</p>
+            <a href="tel:+919120892509" class="btn-red" style="display: block;">Call +91 9120892509</a>
+          </aside>
+
+          <form id="callback" class="callback-form" action="#" method="post">
+            <h3>Get Cost Sheet, Floor Plan &amp; Free Site Visit</h3>
+            <div class="form-2col">
+              <input type="text" class="ctrl" placeholder="Your Full Name (e.g. Rohit Sharma)" required />
+              <input type="tel" class="ctrl" placeholder="10-Digit Mobile Number (+91)" required />
+            </div>
+            <div class="form-2col">
+              <select class="ctrl" aria-label="Select Configuration">
+                <option>Interested in 3 BHK Floor</option>
+                <option>Interested in 4 BHK Floor</option>
+                <option>Interested in Residential Plot</option>
+              </select>
+              <select class="ctrl" aria-label="Home Loan Needed">
+                <option>Home Loan Required? (Yes - SBI / HDFC)</option>
+                <option>Self-Funded Purchase</option>
+              </select>
+            </div>
+            <textarea class="ctrl" placeholder="Mention preferred visit day (Saturday/Sunday) or ask about PLC &amp; EDC/IDC charges..."></textarea>
+            <button type="submit" class="btn-red">Get Instant Callback on WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div>
+          <div class="brand-name" style="margin-bottom: 0.6rem;">ApnaGhar<span>.in</span></div>
+          <p>India's trusted property discovery platform for direct owner flats, RERA-verified builder floors, and zero-spam site visits.</p>
+        </div>
+        <div>
+          <h4>Flats in India</h4>
+          <ul>
+            <li><a href="#listings">Property in Gurugram</a></li>
+            <li><a href="#listings">Property in Noida</a></li>
+            <li><a href="#listings">Property in Bengaluru</a></li>
+            <li><a href="#listings">Property in Mumbai</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#callback">Rent Agreement Online</a></li>
+            <li><a href="#callback">Home Loan EMI Calculator</a></li>
+            <li><a href="#callback">Property Valuation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help &amp; RERA</h4>
+          <ul>
+            <li><a href="#">HRERA / UPRERA Check</a></li>
+            <li><a href="#">Anti-Fraud Guide</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom-line">
+        &copy; 2026 ApnaGhar Technologies Pvt. Ltd. Made in India.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
